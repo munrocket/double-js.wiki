@@ -1,4 +1,4 @@
-If you want to avoid mutation you need to clone it before usage.
+If you want to avoid mutation in static method you need to clone it before usage.
 ```
 XY = D.mul22(D.clone(X), Y)
 ```
@@ -47,3 +47,5 @@ Mutatatable variable tagged with exclamation mark (!)
 | -//-               | D.lt21(X, a)                     | -//-                       |
 | Less or equal      | D.le22(X, Y)                     | X.le(Y)                    |
 | -//-               | D.le21(X, a)                     | -//-                       |
+
+Example of usage you can find in [sandbox](https://runkit.com/munrocket/double.js-example/1.0.0) or in [benchmark.js](https://github.com/munrocket/double.js/blob/master/test/benchmark.js)
