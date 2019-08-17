@@ -1,8 +1,16 @@
-If you want to avoid mutation in static method you need to clone it before usage.
+Install it from package ```npm install double.js``` or add script on page ```<script src="http://unpkg.com/double.js"></script>```
+
+Try to calculate something, here example with R = sqrt(a^2 + b^2)
 ```
-XY = D.mul22(D.clone(X), Y)
+let R = a.sqr().add(b.sqr()).sqrt();
 ```
-Mutatatable variable tagged with exclamation mark (!)
+
+And example with static method, you need to clone first argument in static method before usage.
+```
+let R = D.sqrt(D.add22(D.sqr2(D.clone(a)), D.sqr2(D.clone(b)));
+```
+
+Here full API specification, mutable variable tagged with exclamation mark (!)
 
 | Description        | Static method                    | Instance method            | Relative time   |
 |--------------------|----------------------------------|----------------------------|-----------------|
@@ -48,4 +56,4 @@ Mutatatable variable tagged with exclamation mark (!)
 | Less or equal      | D.le22(X, Y)                     | X.le(Y)                    |                 |
 | -//-               | D.le21(X, a)                     | -//-                       |                 |
 
-Example of usage you can find in [sandbox](https://runkit.com/munrocket/double.js-example/1.0.0) or in [benchmark.js](https://github.com/munrocket/double.js/blob/master/test/benchmark.js)
+Also you can find example [here](https://runkit.com/munrocket/double.js-example/1.0.0) or in [benchmark.js](https://github.com/munrocket/double.js/blob/master/docs/benchmark.js)
