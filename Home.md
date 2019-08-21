@@ -16,7 +16,7 @@ And example with static method, you need to clone first argument in static metho
 let R = D.sqrt(D.add22(D.sqr2(D.clone(a)), D.sqr2(D.clone(b)));
 ```
 
-Here full API specification, mutable variable tagged with exclamation mark (!). You can predict theoretical performance time with column Relative time, for example `r.pow(3)` in 34.5 times slower than `r.mul(r).mul(r).
+Here full API specification, mutable variable tagged with exclamation mark (!). You can predict theoretical performance time with column Relative time, for example `r.pow(3.1)` in 34.5 times slower than `r.pow(3).
 
 | Description        | Static method                    | Instance method            | Relative time   |
 |--------------------|----------------------------------|----------------------------|-----------------|
