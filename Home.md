@@ -1,16 +1,22 @@
 Install it from package ```npm install double.js``` or add script on page ```<script src="http://unpkg.com/double.js"></script>```
 
-Try to calculate something, here example with R = sqrt(a^2 + b^2)
+Initialize is on page with ES5, ES6 or typescript
+```javascript
+import Double as D from 'double.js';
+var D = require('double.js');
 ```
+
+Try to calculate something, here example with R = sqrt(a^2 + b^2)
+```javascript
 let R = a.sqr().add(b.sqr()).sqrt();
 ```
 
 And example with static method, you need to clone first argument in static method before usage.
-```
+```javascript
 let R = D.sqrt(D.add22(D.sqr2(D.clone(a)), D.sqr2(D.clone(b)));
 ```
 
-Here full API specification, mutable variable tagged with exclamation mark (!)
+Here full API specification, mutable variable tagged with exclamation mark (!). You can predict theoretical performance time with column Relative time, for example `r.pow(3)` in 34.5 times slower than `r.mul(r).mul(r).
 
 | Description        | Static method                    | Instance method            | Relative time   |
 |--------------------|----------------------------------|----------------------------|-----------------|
@@ -19,8 +25,8 @@ Here full API specification, mutable variable tagged with exclamation mark (!)
 | -//-               | D.fromSum11(a, b)                |                            | 6 flop          |
 | -//-               | D.fromMul11(a, b)                |                            | 17 flop         |
 | -//-               | D.fromSqr1(a)                    |                            | 12 flop         |
-| -//-               | D.fromNumber(number)             |                            |                 |
-| -//-               | D.fromString(string)             |                            |                 |
+| -//-               | D.fromNumber(number)             | new D(number)              |                 |
+| -//-               | D.fromString(string)             | new D('double_number')     |                 |
 | Converters         |                                  | X.toNumber()               |                 |
 | -//-               |                                  | X.toExponential(precision) |                 |
 | Addition           | D.add22(X!, Y)                   | X.add(Y)                   | 22 flop         |
