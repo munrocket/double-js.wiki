@@ -18,8 +18,8 @@ let R = D.sqrt(D.add22(D.sqr2(D.clone(a)), D.sqr2(D.clone(b)));
 
 Here full API specification, mutable variable tagged with exclamation mark (!). You can predict theoretical performance time with column Relative time, for example `r.pow(3)` in 34.5 times slower than `r.pow21n(3)`. Names of instance methods similar to WASM operations.
 
-|--------------------|----------------------------|----------------------------------|-----------------|
 | Description        | Instance method            | Static method                    | Relative time   |
+|--------------------|----------------------------|----------------------------------|-----------------|
 | Constructors       |                            | new D([a, b])                    |                 |
 | -//-               |                            | D.clone(X)                       |                 |
 | -//-               |                            | D.fromMul11(a, b)                | 17 flop         |
