@@ -16,50 +16,50 @@ And example with static method, you need to clone first argument in static metho
 let R = D.sqrt(D.add22(D.sqr2(D.clone(a)), D.sqr2(D.clone(b)));
 ```
 
-Here full API specification, mutable variable tagged with exclamation mark (!). You can predict theoretical performance time with column Relative time, for example `r.pow(3)` in 34.5 times slower than `r.pow21n(3)`.
+Here full API specification, mutable variable tagged with exclamation mark (!). You can predict theoretical performance time with column Relative time, for example `r.pow(3)` in 34.5 times slower than `r.pow21n(3)`. Names of instance methods similar to WASM operations.
 
-| Description        | Static method                    | Instance method            | Relative time   |
-|--------------------|----------------------------------|----------------------------|-----------------|
-| Constructors       | new D([a, b])                    |                            |                 |
-| -//-               | D.clone(X)                       |                            |                 |
-| -//-               | D.fromSum11(a, b)                |                            | 6 flop          |
-| -//-               | D.fromMul11(a, b)                |                            | 17 flop         |
-| -//-               | D.fromSqr1(a)                    |                            | 12 flop         |
-| -//-               | D.fromNumber(number)             | new D(number)              |                 |
-| -//-               | D.fromString(string)             | new D('double_number')     |                 |
-| Converters         |                                  | X.toNumber()               |                 |
-| -//-               |                                  | X.toExponential(precision) |                 |
-| Addition           | D.add22(X!, Y)                   | X.add(Y)                   | 22 flop         |
-| -//-               | D.add21(X!, a)                   | -//-                       | 10 flop         |
-| Subtraction        | D.sub22(X!, Y)                   | X.sub(Y)                   | 22 flop         |
-| -//-               | D.sub21(X!, a)                   | -//-                       | 10 flop         |
-| Multiplication     | D.mul22(X!, Y)                   | X.mul(Y)                   | 24 flop         |
-| -//-               | D.mul21(X!, a)                   | -//-                       | 23 flop         |
-| Mult. to a=2^n     | D.mul21pow2(X!, a)               |                            | 2 flop          |
-| Division           | D.div22(X!, a)                   | X.div(Y)                   | 27 flop         |
-| -//-               | D.div21(X!, a)                   | -//-                       | 25 flop         |
-| Power              | D.pow22(X!, Y)                   | X.pow(Y)                   | ~2588 flop      |
-| Power of integer   | D.pow21n(X!, n)                  |                            | 24*log2(n) flop |
-| Absolute value     | D.abs2(X!)                       | X.abs()                    |                 |
-| Negate             | D.neg2(X!)                       | X.neg()                    |                 |
-| Inverse            | D.inv2(X!)                       | X.inv()                    | 27 flop         |
-| Square             | D.sqr2(X!)                       | X.sqr()                    | 18 flop         |
-| Square root        | D.sqrt2(X!)                      | X.sqrt()                   | ~30 flop        |
-| Exponential fn.    | D.exp2(X!)                       | X.exp()                    | 1264 flop       |
-| Natural logarithm  | D.ln2(X!)                        | X.ln()                     | ~1264+60 flop   |
-| Hyperbolic sine    | D.sinh2(X!)                      | X.sinh()                   | 1264+53 flop    |
-| Hyperbolic cosine  | D.cosh2(X!)                      | X.cosh()                   | 1264+53 flop    |
-| Equals             | D.eq22(X, Y)                     | X.eq(Y)                    |                 |
-| -//-               | D.eq21(X, a)                     | -//-                       |                 |
-| Not equal          | D.ne22(X, Y)                     | X.ne(Y)                    |                 |
-| -//-               | D.ne21(X, a)                     | -//-                       |                 |
-| Greater than       | D.gt22(X, Y)                     | X.gt(Y)                    |                 |
-| -//-               | D.gt21(X, a)                     | -//-                       |                 |
-| Greater or equal   | D.ge22(X, Y)                     | X.ge(Y)                    |                 |
-| -//-               | D.ge21(X, a)                     | -//-                       |                 |
-| Less than          | D.lt22(X, Y)                     | X.lt(Y)                    |                 |
-| -//-               | D.lt21(X, a)                     | -//-                       |                 |
-| Less or equal      | D.le22(X, Y)                     | X.le(Y)                    |                 |
-| -//-               | D.le21(X, a)                     | -//-                       |                 |
+|--------------------|----------------------------|----------------------------------|-----------------|
+| Description        | Instance method            | Static method                    | Relative time   |
+| Constructors       |                            | new D([a, b])                    |                 |
+| -//-               |                            | D.clone(X)                       |                 |
+| -//-               |                            | D.fromMul11(a, b)                | 17 flop         |
+| -//-               |                            | D.fromSum11(a, b)                | 6 flop          |
+| -//-               |                            | D.fromSqr1(a)                    | 12 flop         |
+| -//-               | new D(number)              | D.fromNumber(number)             |                 |
+| -//-               | new D('double_number')     | D.fromString(string)             |                 |
+| Converters         | X.toNumber()               |                                  |                 |
+| -//-               | X.toExponential(precision) |                                  |                 |
+| Addition           | X.add(Y)                   | D.add22(X!, Y)                   | 22 flop         |
+| -//-               | -//-                       | D.add21(X!, a)                   | 10 flop         |
+| Subtraction        | X.sub(Y)                   | D.sub22(X!, Y)                   | 22 flop         |
+| -//-               | -//-                       | D.sub21(X!, a)                   | 10 flop         |
+| Multiplication     | X.mul(Y)                   | D.mul22(X!, Y)                   | 24 flop         |
+| -//-               | -//-                       | D.mul21(X!, a)                   | 23 flop         |
+| Mult. to a=2^n     |                            | D.mul21pow2(X!, a)               | 2 flop          |
+| Division           | X.div(Y)                   | D.div22(X!, a)                   | 27 flop         |
+| -//-               | -//-                       | D.div21(X!, a)                   | 25 flop         |
+| Power              | X.pow(Y)                   | D.pow22(X!, Y)                   | ~2588 flop      |
+| Power of integer   |                            | D.pow21n(X!, n)                  | 24*log2(n) flop |
+| Absolute value     | X.abs()                    | D.abs2(X!)                       |                 |
+| Negate             | X.neg()                    | D.neg2(X!)                       |                 |
+| Inverse            | X.inv()                    | D.inv2(X!)                       | 27 flop         |
+| Square             | X.sqr()                    | D.sqr2(X!)                       | 18 flop         |
+| Square root        | X.sqrt()                   | D.sqrt2(X!)                      | ~30 flop        |
+| Exponential fn.    | X.exp()                    | D.exp2(X!)                       | 1264 flop       |
+| Natural logarithm  | X.ln()                     | D.ln2(X!)                        | ~1264+60 flop   |
+| Hyperbolic sine    | X.sinh()                   | D.sinh2(X!)                      | 1264+53 flop    |
+| Hyperbolic cosine  | X.cosh()                   | D.cosh2(X!)                      | 1264+53 flop    |
+| Equals             | X.eq(Y)                    | D.eq22(X, Y)                     |                 |
+| -//-               | -//-                       | D.eq21(X, a)                     |                 |
+| Not equal          | X.ne(Y)                    | D.ne22(X, Y)                     |                 |
+| -//-               | -//-                       | D.ne21(X, a)                     |                 |
+| Greater than       | X.gt(Y)                    | D.gt22(X, Y)                     |                 |
+| -//-               | -//-                       | D.gt21(X, a)                     |                 |
+| Greater or equal   | X.ge(Y)                    | D.ge22(X, Y)                     |                 |
+| -//-               | -//-                       | D.ge21(X, a)                     |                 |
+| Less than          | X.lt(Y)                    | D.lt22(X, Y)                     |                 |
+| -//-               | -//-                       | D.lt21(X, a)                     |                 |
+| Less or equal      | X.le(Y)                    | D.le22(X, Y)                     |                 |
+| -//-               | -//-                       | D.le21(X, a)                     |                 |
 
 Also you can find example [here](https://runkit.com/munrocket/double.js-example/1.0.0) or in [benchmark.js](https://github.com/munrocket/double.js/blob/master/docs/benchmark.js)
