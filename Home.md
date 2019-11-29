@@ -1,4 +1,4 @@
-Choose ES5, ES6 or typescript workflow. Also add script on page ```<script src="http://unpkg.com/double.js"></script>``` or install it from NPM ```npm install double.js```.
+Choose ES5, ES6 or typescript workflow and add script on page ```<script src="http://unpkg.com/double.js"></script>``` or install it from NPM ```npm install double.js```.
 ```javascript
 import Double as D from 'double.js'; //es6/typescript
 var D = require('double.js');        //es5
