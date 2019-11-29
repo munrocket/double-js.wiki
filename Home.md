@@ -24,7 +24,6 @@ Here full API specification, mutable variables tagged with exclamation mark (!).
 | -//-               |                            | D.clone(X)                       |                 |
 | -//-               |                            | D.fromMul11(a, b)                | 17 flop         |
 | -//-               |                            | D.fromSum11(a, b)                | 6 flop          |
-| -//-               |                            | D.fromSqr1(a)                    | 12 flop         |
 | -//-               | new D(number)              | D.fromNumber(number)             |                 |
 | -//-               | new D('double_number')     | D.fromString(string)             |                 |
 | Converters         | X.toNumber()               |                                  |                 |
