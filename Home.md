@@ -1,22 +1,22 @@
-Install it from package ```npm install double.js``` or add script on page ```<script src="http://unpkg.com/double.js"></script>```
-
-Initialize is on page with ES5, ES6 or typescript
+Choose ES5, ES6 or typescript workflow. Also add script on page ```<script src="http://unpkg.com/double.js"></script>``` or install it from NPM ```npm install double.js```.
 ```javascript
-import Double as D from 'double.js';
-var D = require('double.js');
+import Double as D from 'double.js'; //es6/typescript
+var D = require('double.js');        //es5
 ```
 
-Try to calculate something, here example with R = sqrt(a^2 + b^2)
+Try to calculate something, here example for R = sqrt(a^2 + b^2)
 ```javascript
 let R = a.sqr().add(b.sqr()).sqrt();
 ```
 
-And example with static method, you need to clone first argument in static method before usage.
+Most of all functions have static and instance methods. Instance methods more handy. Static methods are little bit faster but you need to control memory allocation by yourself. Result of static methods always returned in first variable, that's why they mutate it. If you want to avoid mutation you need to clone it before usage.
+
+Here same example with static method
 ```javascript
 let R = D.sqrt(D.add22(D.sqr2(D.clone(a)), D.sqr2(D.clone(b)));
 ```
 
-Here full API specification, mutable variable tagged with exclamation mark (!). You can predict theoretical performance time with column Relative time, for example `r.pow(3)` in 34.5 times slower than `r.pow21n(3)`. Names of instance methods similar to WASM operations.
+Here full API specification, mutable variables tagged with exclamation mark (!). You can predict theoretical performance time with column `Relative time`, for example `r.pow(3)` in 34.5 times slower than `r.pown(3)`. Names of instance methods similar to WASM operations.
 
 | Description        | Instance method            | Static method                    | Relative time   |
 |--------------------|----------------------------|----------------------------------|-----------------|
@@ -39,7 +39,7 @@ Here full API specification, mutable variable tagged with exclamation mark (!). 
 | Division           | X.div(Y)                   | D.div22(X!, a)                   | 27 flop         |
 | -//-               | -//-                       | D.div21(X!, a)                   | 25 flop         |
 | Power              | X.pow(Y)                   | D.pow22(X!, Y)                   | ~2588 flop      |
-| Power of integer   |                            | D.pow21n(X!, n)                  | 24*log2(n) flop |
+| Power of integer   | X.pown(n)                  | D.pow2n(X!, n)                   | 24*log2(n) flop |
 | Absolute value     | X.abs()                    | D.abs2(X!)                       |                 |
 | Negate             | X.neg()                    | D.neg2(X!)                       |                 |
 | Inverse            | X.inv()                    | D.inv2(X!)                       | 27 flop         |
@@ -62,4 +62,4 @@ Here full API specification, mutable variable tagged with exclamation mark (!). 
 | Less or equal      | X.le(Y)                    | D.le22(X, Y)                     |                 |
 | -//-               | -//-                       | D.le21(X, a)                     |                 |
 
-Also you can find example [here](https://runkit.com/munrocket/double.js-example/1.0.0) or in [benchmark.js](https://github.com/munrocket/double.js/blob/master/docs/benchmark.js)
+Also you can find example [sandbox](https://runkit.com/munrocket/double.js-example/1.0.0), [tests](https://github.com/munrocket/double.js/blob/master/test/test.js) and [benchmark](https://github.com/munrocket/double.js/blob/master/docs/benchmark.js).
