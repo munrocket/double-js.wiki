@@ -29,14 +29,14 @@ Here full API specification, mutable variables tagged with exclamation mark (!).
 | Converters         | X.toNumber()               |                                  |                 |
 | -//-               | X.toExponential(precision) |                                  |                 |
 | Addition           | X.add(Y)                   | D.add22(X!, Y)                   | 20 flop         |
-| -//-               | -//-                       | D.add21(X!, a)                   | 10 flop         |
+| -//-               | -//-                       | D.add21(X!, f)                   | 10 flop         |
 | Subtraction        | X.sub(Y)                   | D.sub22(X!, Y)                   | 20 flop         |
-| -//-               | -//-                       | D.sub21(X!, a)                   | 10 flop         |
+| -//-               | -//-                       | D.sub21(X!, f)                   | 10 flop         |
 | Multiplication     | X.mul(Y)                   | D.mul22(X!, Y)                   | 24 flop         |
-| -//-               | -//-                       | D.mul21(X!, a)                   | 25 flop         |
-| Mult. to a=2^n     |                            | D.mul21pow2(X!, a)               | 2 flop          |
-| Division           | X.div(Y)                   | D.div22(X!, a)                   | 27 flop         |
-| -//-               | -//-                       | D.div21(X!, a)                   | 25 flop         |
+| -//-               | -//-                       | D.mul21(X!, f)                   | 25 flop         |
+| Mult. to a=2^n     |                            | D.mul21pow2(X!, f)               | 2 flop          |
+| Division           | X.div(Y)                   | D.div22(X!, f)                   | 27 flop         |
+| -//-               | -//-                       | D.div21(X!, f)                   | 25 flop         |
 | Power              | X.pow(Y)                   | D.pow22(X!, Y)                   | ~2588 flop      |
 | Power of integer   | X.pown(n)                  | D.pow2n(X!, n)                   | 24*log2(n) flop |
 | Absolute value     | X.abs()                    | D.abs2(X!)                       |                 |
@@ -49,16 +49,16 @@ Here full API specification, mutable variables tagged with exclamation mark (!).
 | Hyperbolic sine    | X.sinh()                   | D.sinh2(X!)                      | 1264+53 flop    |
 | Hyperbolic cosine  | X.cosh()                   | D.cosh2(X!)                      | 1264+53 flop    |
 | Equals             | X.eq(Y)                    | D.eq22(X, Y)                     |                 |
-| -//-               | -//-                       | D.eq21(X, a)                     |                 |
+| -//-               | -//-                       | D.eq21(X, f)                     |                 |
 | Not equal          | X.ne(Y)                    | D.ne22(X, Y)                     |                 |
-| -//-               | -//-                       | D.ne21(X, a)                     |                 |
+| -//-               | -//-                       | D.ne21(X, f)                     |                 |
 | Greater than       | X.gt(Y)                    | D.gt22(X, Y)                     |                 |
-| -//-               | -//-                       | D.gt21(X, a)                     |                 |
+| -//-               | -//-                       | D.gt21(X, f)                     |                 |
 | Greater or equal   | X.ge(Y)                    | D.ge22(X, Y)                     |                 |
-| -//-               | -//-                       | D.ge21(X, a)                     |                 |
+| -//-               | -//-                       | D.ge21(X, f)                     |                 |
 | Less than          | X.lt(Y)                    | D.lt22(X, Y)                     |                 |
-| -//-               | -//-                       | D.lt21(X, a)                     |                 |
+| -//-               | -//-                       | D.lt21(X, f)                     |                 |
 | Less or equal      | X.le(Y)                    | D.le22(X, Y)                     |                 |
-| -//-               | -//-                       | D.le21(X, a)                     |                 |
+| -//-               | -//-                       | D.le21(X, f)                     |                 |
 
 Also you can find example [sandbox](https://runkit.com/munrocket/double.js-example/1.0.0), [tests](https://github.com/munrocket/double.js/blob/master/test/test.js) and [benchmark](https://github.com/munrocket/double.js/blob/master/docs/benchmark.js).
