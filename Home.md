@@ -28,9 +28,9 @@ Here full API specification, mutable variables tagged with exclamation mark (!).
 | -//-               | new D('double_number')     | D.fromString(string)             |                 |
 | Converters         | X.toNumber()               |                                  |                 |
 | -//-               | X.toExponential(precision) |                                  |                 |
-| Addition           | X.add(Y)                   | D.add22(X!, Y)                   | 11 flop         |
+| Addition           | X.add(Y)                   | D.add22(X!, Y)                   | 20 flop         |
 | -//-               | -//-                       | D.add21(X!, a)                   | 10 flop         |
-| Subtraction        | X.sub(Y)                   | D.sub22(X!, Y)                   | 11 flop         |
+| Subtraction        | X.sub(Y)                   | D.sub22(X!, Y)                   | 20 flop         |
 | -//-               | -//-                       | D.sub21(X!, a)                   | 10 flop         |
 | Multiplication     | X.mul(Y)                   | D.mul22(X!, Y)                   | 24 flop         |
 | -//-               | -//-                       | D.mul21(X!, a)                   | 23 flop         |
