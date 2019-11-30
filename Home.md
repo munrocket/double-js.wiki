@@ -33,7 +33,7 @@ Here full API specification, mutable variables tagged with exclamation mark (!).
 | Subtraction        | X.sub(Y)                   | D.sub22(X!, Y)                   | 20 flop         |
 | -//-               | -//-                       | D.sub21(X!, a)                   | 10 flop         |
 | Multiplication     | X.mul(Y)                   | D.mul22(X!, Y)                   | 24 flop         |
-| -//-               | -//-                       | D.mul21(X!, a)                   | 23 flop         |
+| -//-               | -//-                       | D.mul21(X!, a)                   | 25 flop         |
 | Mult. to a=2^n     |                            | D.mul21pow2(X!, a)               | 2 flop          |
 | Division           | X.div(Y)                   | D.div22(X!, a)                   | 27 flop         |
 | -//-               | -//-                       | D.div21(X!, a)                   | 25 flop         |
