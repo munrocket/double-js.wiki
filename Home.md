@@ -36,7 +36,7 @@ Here full API specification, mutable variables tagged with exclamation mark (!).
 | -//-               | -//-                       | D.mul21(X!, f)                   | 25 flop         |
 | Mult. to a=2^n     |                            | D.mul21pow2(X!, f)               | 2 flop          |
 | Division           | X.div(Y)                   | D.div22(X!, f)                   | 27 flop         |
-| -//-               | -//-                       | D.div21(X!, f)                   | 25 flop         |
+| -//-               | -//-                       | D.div21(X!, f)                   | 31 flop         |
 | Power              | X.pow(Y)                   | D.pow22(X!, Y)                   | ~2588 flop      |
 | Power of integer   | X.pown(n)                  | D.pow2n(X!, n)                   | 24*log2(n) flop |
 | Absolute value     | X.abs()                    | D.abs2(X!)                       |                 |
