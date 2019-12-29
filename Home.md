@@ -25,7 +25,7 @@ Here full API specification, mutable variables tagged with exclamation mark (!).
 | -//-               |                            | D.fromMul11(a, b)                | 17 flop         |
 | -//-               |                            | D.fromSum11(a, b)                | 6 flop          |
 | -//-               | new D(number)              | D.fromNumber(number)             |                 |
-| -//-               | new D('double_number')     | D.fromString(string)             |                 |
+| -//-               | new D('double_number')     | D.fromString(string)             | on RegEx        |
 | Converters         | X.toNumber()               |                                  |                 |
 | -//-               | X.toExponential(precision) |                                  |                 |
 | Addition           | X.add(Y)                   | D.add22(X!, Y)                   | 20 flop         |
